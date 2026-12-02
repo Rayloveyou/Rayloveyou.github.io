@@ -1,0 +1,183 @@
+/* ==========================================================================
+   Navigation — transparent at the top of the page, glass once scrolled.
+   Desktop: inline links with a shared sliding indicator driven by scrollspy.
+   Mobile: full-screen sheet.
+   ========================================================================== */
+
+.nav {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: var(--z-nav);
+  transition: background-color var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out),
+              backdrop-filter var(--dur-base) var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+.nav.is-stuck {
+  background: var(--bg-overlay);
+  border-bottom-color: var(--line-subtle);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  height: 4.25rem;
+}
+
+/* --- Wordmark ------------------------------------------------------------ */
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-snug);
+  color: var(--fg-primary);
+}
+.nav__brand-mark {
+  display: grid;
+  place-items: center;
+  width: 1.9rem; height: 1.9rem;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--fg-inverse);
+  font-weight: 700;
+  font-size: var(--text-xs);
+}
+.nav__brand-sub { color: var(--fg-faint); font-weight: 400; }
+
+/* --- Desktop links ------------------------------------------------------- */
+.nav__links {
+  display: none;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 0.25rem;
+  border-radius: var(--r-full);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-inset);
+}
+@media (min-width: 62rem) { .nav__links { display: flex; } }
+
+.nav__link {
+  position: relative;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--r-full);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--fg-muted);
+  transition: color var(--dur-base) var(--ease-out);
+}
+.nav__link:hover { color: var(--fg-primary); }
+.nav__link[aria-current="true"] { color: var(--fg-primary); }
+.nav__link[aria-current="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  border: 1px solid var(--line-accent);
+}
+
+.nav__actions { display: flex; align-items: center; gap: var(--sp-2); }
+.nav__cv { display: none; }
+@media (min-width: 48rem) { .nav__cv { display: inline-flex; } }
+
+/* --- Theme toggle -------------------------------------------------------- */
+.theme-toggle svg { transition: transform var(--dur-slow) var(--ease-spring); }
+.theme-toggle:hover svg { transform: rotate(45deg); }
+.theme-toggle .icon-moon { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-sun  { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+
+/* --- Mobile trigger ------------------------------------------------------ */
+.nav__burger { display: inline-grid; }
+@media (min-width: 62rem) { .nav__burger { display: none; } }
+
+.nav__burger-box {
+  display: grid;
+  gap: 0.3rem;
+  width: 1.1rem;
+}
+.nav__burger-box span {
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+.nav__burger[aria-expanded="true"] .nav__burger-box span:nth-child(1) { transform: translateY(0.45rem) rotate(45deg); }
+.nav__burger[aria-expanded="true"] .nav__burger-box span:nth-child(2) { opacity: 0; }
+.nav__burger[aria-expanded="true"] .nav__burger-box span:nth-child(3) { transform: translateY(-0.45rem) rotate(-45deg); }
+
+/* --- Mobile sheet -------------------------------------------------------- */
+.nav__sheet {
+  position: fixed;
+  inset: 4.25rem 0 0;
+  z-index: var(--z-nav);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-8) var(--gutter) var(--sp-12);
+  background: var(--bg-base);
+  border-top: 1px solid var(--line-subtle);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.75rem);
+  transition: opacity var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out),
+              visibility var(--dur-base);
+}
+.nav__sheet.is-open { opacity: 1; visibility: visible; transform: none; }
+@media (min-width: 62rem) { .nav__sheet { display: none; } }
+
+.nav__sheet-link {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  padding: var(--sp-4) 0;
+  border-bottom: 1px solid var(--line-subtle);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--fg-primary);
+}
+.nav__sheet-link span {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--accent);
+}
+.nav__sheet-foot { margin-top: auto; display: flex; gap: var(--sp-2); }
+
+/* Scroll progress rail pinned to the nav's bottom edge. */
+.nav__progress {
+  position: absolute;
+  left: 0; bottom: -1px;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--accent), var(--azure-500));
+}
+
+/* Skip link for keyboard users. */
+.skip-link {
+  position: absolute;
+  top: var(--sp-3);
+  left: 50%;
+  transform: translate(-50%, -400%);
+  z-index: var(--z-overlay);
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--fg-inverse);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.skip-link:focus { transform: translate(-50%, 0); }

@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Mark row — a horizontal strip of brand logos used wherever a tech stack
+   needs stating. Replaces text tag lists: the logo IS the label.
+
+   Monochrome by default so a strip reads as one texture; each mark carries
+   its own --brand (set inline by tech-icons.js) and reveals it on hover.
+   ========================================================================== */
+
+.mark-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+}
+
+.mark-row__item {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-inset);
+  --mark: var(--brand, var(--accent));
+  color: var(--mark);
+  cursor: default;
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+:root[data-theme="light"] .mark-row__item { --mark: var(--brand-light, var(--accent)); }
+
+.mark-row__item:hover {
+  border-color: color-mix(in srgb, var(--mark) 50%, transparent);
+  background: color-mix(in srgb, var(--mark) 12%, transparent);
+  transform: translateY(-2px);
+}
+
+.mark-row__icon { width: 1.25rem; height: 1.25rem; }
+
+.mark-row--sm .mark-row__item { width: 1.8rem; height: 1.8rem; }
+.mark-row--sm .mark-row__icon { width: 0.95rem; height: 0.95rem; }

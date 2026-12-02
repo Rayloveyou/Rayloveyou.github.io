@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Architecture diagram — layered tiers connected by a rail.
+   Built from HTML + CSS rather than SVG so it reflows on narrow screens,
+   inherits theme tokens, and can host real brand marks inside each node.
+   ========================================================================== */
+
+.arch {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--sp-5);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-subtle);
+  background:
+    linear-gradient(var(--line-subtle) 1px, transparent 1px) 0 0 / 100% 22px,
+    var(--bg-sunken);
+  background-blend-mode: overlay;
+}
+
+.arch__tier {
+  display: grid;
+  grid-template-columns: 4.75rem 1fr;
+  align-items: center;
+  gap: var(--sp-3);
+}
+@media (max-width: 34rem) {
+  .arch__tier { grid-template-columns: 1fr; gap: var(--sp-2); }
+}
+
+.arch__tier-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  text-align: right;
+}
+@media (max-width: 34rem) { .arch__tier-label { text-align: left; } }
+
+.arch__nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.arch__node {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-default);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+.arch__node:hover { border-color: var(--line-accent); color: var(--fg-primary); }
+
+/* Nodes with no brand mark (Longhorn, Aurora, HAMI…) read as dashed boxes so
+   the eye can still tell "component" from "product". */
+.arch__node--plain {
+  border-style: dashed;
+  background: transparent;
+}
+
+.arch__node-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--brand, var(--fg-muted));
+  flex-shrink: 0;
+}
+:root[data-theme="light"] .arch__node-icon { color: var(--brand-light, var(--fg-muted)); }
+
+/* --- Rail between tiers -------------------------------------------------- */
+.arch__rail {
+  position: relative;
+  height: 1.4rem;
+  margin-left: calc(4.75rem + var(--sp-3) + 0.9rem);
+  width: 2px;
+  background: var(--line-strong);
+}
+@media (max-width: 34rem) { .arch__rail { margin-left: 0.9rem; } }
+
+/* Arrowhead at the foot of each rail — states direction without an SVG. */
+.arch__rail::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 2px solid var(--line-strong);
+  border-bottom: 2px solid var(--line-strong);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* A marker that falls down the rail — implies direction without arrowheads. */
+.arch__rail span {
+  position: absolute;
+  inset-inline: 0;
+  height: 60%;
+  background: linear-gradient(180deg, transparent, var(--accent));
+  animation: arch-flow 2.6s var(--ease-in-out) infinite;
+}
+.arch__tier:nth-child(3) ~ .arch__rail span { animation-delay: -0.8s; }
+
+@keyframes arch-flow {
+  0%   { transform: translateY(-120%); opacity: 0; }
+  35%  { opacity: 1; }
+  100% { transform: translateY(260%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch__rail span { animation: none; opacity: 0.5; transform: none; height: 100%; }
+}

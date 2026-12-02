@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Experience — companies as equal cards, no dates. Scale and stack match are
+   what a contract recruiter screens on; tenure lives on the CV.
+   ========================================================================== */
+
+.experience {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 52rem) { .experience { grid-template-columns: repeat(3, 1fr); } }
+
+.exp {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.exp:hover { border-color: var(--line-default); transform: translateY(-3px); }
+
+.exp__head { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+.exp__company { font-size: var(--text-2xl); letter-spacing: var(--tracking-tight); }
+.exp__role {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--accent);
+  margin-top: 0.2rem;
+}
+
+.exp__focus {
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+  padding-bottom: var(--sp-4);
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.exp__outcomes { display: flex; flex-direction: column; gap: var(--sp-3); flex: 1; }
+.exp__outcome {
+  position: relative;
+  padding-left: var(--sp-5);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--fg-secondary);
+}
+.exp__outcome::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.65rem;
+  height: 1px;
+  background: var(--accent);
+}

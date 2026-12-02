@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Footer + back-to-top.
+   ========================================================================== */
+
+.footer {
+  position: relative;
+  padding-block: var(--sp-16) var(--sp-10);
+  border-top: 1px solid var(--line-subtle);
+  background: var(--bg-sunken);
+}
+
+.footer__grid {
+  display: grid;
+  gap: var(--sp-10);
+  grid-template-columns: 1fr;
+  padding-bottom: var(--sp-10);
+  border-bottom: 1px solid var(--line-subtle);
+}
+@media (min-width: 48rem) { .footer__grid { grid-template-columns: 1.6fr 1fr 1fr; gap: var(--sp-12); } }
+
+.footer__blurb { color: var(--fg-muted); font-size: var(--text-sm); max-width: 38ch; margin-top: var(--sp-3); }
+
+.footer__col-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  margin-bottom: var(--sp-4);
+}
+.footer__list { display: flex; flex-direction: column; gap: var(--sp-3); }
+.footer__list a {
+  font-size: var(--text-sm);
+  color: var(--fg-secondary);
+  transition: color var(--dur-base) var(--ease-out), padding-left var(--dur-base) var(--ease-out);
+}
+.footer__list a:hover { color: var(--accent); padding-left: 0.3rem; }
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding-top: var(--sp-6);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--fg-faint);
+}
+.footer__built { display: inline-flex; align-items: center; gap: var(--sp-2); }
+
+.to-top {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  z-index: var(--z-sticky);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.75rem);
+  background: var(--bg-raised);
+  transition: opacity var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out),
+              visibility var(--dur-base);
+}
+.to-top.is-visible { opacity: 1; visibility: visible; transform: none; }

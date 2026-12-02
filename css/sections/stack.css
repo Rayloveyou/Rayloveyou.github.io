@@ -1,0 +1,170 @@
+/* ==========================================================================
+   Stack wall — logos grouped by discipline. The mark carries the meaning;
+   the name is in the DOM for search and screen readers but only surfaces
+   visually on hover or keyboard focus.
+   ========================================================================== */
+
+.stack { display: flex; flex-direction: column; }
+
+.stack__group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+  padding-block: var(--sp-5);
+  border-bottom: 1px solid var(--line-subtle);
+}
+.stack__group:first-child { padding-top: 0; }
+.stack__group:last-child  { border-bottom: none; padding-bottom: 0; }
+
+@media (min-width: 52rem) {
+  .stack__group {
+    grid-template-columns: 12rem 1fr;
+    gap: var(--sp-8);
+    align-items: center;
+  }
+}
+
+.stack__title {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.stack__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.stack__item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+  /* --mark resolves to the hex tuned for the active theme; both are set
+     inline on the element by techVars(). */
+  --mark: var(--brand);
+  color: var(--mark);
+  cursor: default;
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-spring);
+}
+:root[data-theme="light"] .stack__item { --mark: var(--brand-light); }
+
+.stack__item:hover,
+.stack__item:focus-visible {
+  border-color: color-mix(in srgb, var(--mark) 55%, transparent);
+  background: color-mix(in srgb, var(--mark) 14%, var(--bg-surface));
+  transform: translateY(-4px);
+}
+
+.stack__mark { width: 1.6rem; height: 1.6rem; }
+
+/* Name as a tooltip above the tile. */
+.stack__name {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translate(-50%, 0.35rem);
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-default);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--fg-primary);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 2;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    visibility var(--dur-fast);
+}
+.stack__item:hover .stack__name,
+.stack__item:focus-visible .stack__name {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* --- Services: icon, three words, one line -------------------------------- */
+.services {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.service:hover { border-color: var(--line-default); transform: translateY(-3px); }
+
+.service__mark {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-inset);
+}
+.service__icon { width: 1.35rem; height: 1.35rem; color: var(--brand, var(--accent)); }
+
+.service__title { font-size: var(--text-md); }
+.service__body  { font-size: var(--text-sm); color: var(--fg-muted); line-height: var(--leading-snug); }
+
+/* --- Hiring facts: the recruiter's first five questions ------------------- */
+.facts {
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+}
+.fact__icon {
+  display: grid;
+  place-items: center;
+  width: 2.1rem; height: 2.1rem;
+  flex-shrink: 0;
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.fact__icon svg { width: 1rem; height: 1rem; }
+.fact__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+.fact__value { display: block; font-size: var(--text-sm); color: var(--fg-primary); }

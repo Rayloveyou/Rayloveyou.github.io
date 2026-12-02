@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Layout primitives — container, section rhythm, ambient background field.
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container--wide { max-width: 1380px; }
+
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+}
+.section--sunken { background: var(--bg-sunken); }
+
+/* Hairline divider between stacked sections. */
+.section + .section::before {
+  content: "";
+  position: absolute;
+  inset-inline: var(--gutter);
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-subtle) 18%, var(--line-subtle) 82%, transparent);
+}
+
+.section__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-12);
+  max-width: 62ch;
+}
+.section__head--split {
+  max-width: none;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-8);
+  flex-wrap: wrap;
+}
+.section__title { font-size: var(--text-3xl); }
+.section__sub { color: var(--fg-muted); max-width: 58ch; }
+
+/* --- Ambient background -------------------------------------------------- */
+/* Three stacked layers: a fixed grid, two slow-drifting colour blooms, and a
+   fine noise veil that kills banding in the gradients. All inert to pointers. */
+
+.bg-field {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-bg);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-field__grid {
+  position: absolute;
+  inset: -2px;
+  background-image:
+    linear-gradient(to right, var(--line-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-subtle) 1px, transparent 1px);
+  background-size: 64px 64px;
+  /* Fade the grid out toward the edges so it reads as texture, not a table. */
+  -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 0%, transparent 78%);
+  opacity: 0.75;
+}
+
+.bg-field__bloom {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.4;
+  will-change: transform;
+}
+.bg-field__bloom--a {
+  width: 44rem; height: 44rem;
+  top: -16rem; right: -12rem;
+  background: radial-gradient(circle, var(--accent-glow), transparent 68%);
+  animation: bloom-drift-a 26s var(--ease-in-out) infinite alternate;
+}
+.bg-field__bloom--b {
+  width: 36rem; height: 36rem;
+  top: 46%; left: -14rem;
+  background: radial-gradient(circle, rgba(88, 166, 255, 0.22), transparent 68%);
+  animation: bloom-drift-b 32s var(--ease-in-out) infinite alternate;
+}
+
+.bg-field__noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+:root[data-theme="light"] .bg-field__bloom { opacity: 0.28; }
+:root[data-theme="light"] .bg-field__noise { opacity: 0.02; }
+
+@keyframes bloom-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-5rem, 5rem, 0) scale(1.14); }
+}
+@keyframes bloom-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.08); }
+  to   { transform: translate3d(6rem, -4rem, 0) scale(1); }
+}
+
+/* Everything above the background field. */
+.page { position: relative; z-index: var(--z-content); }
+
+/* --- Scroll reveal ------------------------------------------------------- */
+/* Opt-in: elements carry [data-reveal]; JS adds .is-visible via IO. */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; }
+}

@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Projects — wide rows pairing outcome numbers with the architecture that
+   produced them. Prose is capped at one line per project on purpose.
+   ========================================================================== */
+
+.projects__list { display: flex; flex-direction: column; gap: var(--sp-4); }
+
+.proj {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-6);
+  padding: var(--sp-6);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+.proj:hover { border-color: var(--line-default); }
+@media (min-width: 60rem) {
+  .proj { grid-template-columns: 1fr 25rem; gap: var(--sp-10); align-items: center; }
+}
+
+.proj.is-hidden { display: none; }
+.proj.is-entering { animation: proj-in var(--dur-base) var(--ease-out) both; }
+@keyframes proj-in {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+.proj__body { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+
+.proj__head { display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; }
+.proj__kind {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.proj__org { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--fg-faint); }
+
+.proj__title { font-size: var(--text-xl); }
+.proj__desc  { font-size: var(--text-sm); color: var(--fg-muted); max-width: 54ch; }
+
+.proj__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: var(--sp-4);
+  margin-block: var(--sp-2);
+  padding: var(--sp-4) 0;
+  border-block: 1px solid var(--line-subtle);
+}
+.proj__metric { display: flex; flex-direction: column; gap: 0.15rem; }
+.proj__metric-v {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.proj__metric-l {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--fg-faint);
+}
+
+.proj__arch { min-width: 0; }
+
+/* ==========================================================================
+   Repositories — compact supporting evidence.
+   ========================================================================== */
+
+.repos {
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+}
+
+.repo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-5);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.repo:hover { border-color: var(--line-accent); transform: translateY(-3px); }
+
+.repo__gh { color: var(--fg-faint); }
+.repo__gh svg { width: 1.25rem; height: 1.25rem; }
+
+.repo__title {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--fg-primary);
+}
+.repo__desc { font-size: var(--text-xs); color: var(--fg-muted); flex: 1; line-height: var(--leading-snug); }
+.repo .mark-row { margin-top: var(--sp-2); }
+
+.repo__go {
+  position: absolute;
+  top: var(--sp-5);
+  right: var(--sp-5);
+  color: var(--fg-faint);
+  transition: color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.repo__go svg { width: 1rem; height: 1rem; }
+.repo:hover .repo__go { color: var(--accent); transform: translate(2px, -2px); }
+
+/* ==========================================================================
+   Certifications — the official badge is the recognisable element.
+   ========================================================================== */
+
+.certs {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.cert {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--sp-2);
+  padding: var(--sp-8) var(--sp-5);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.cert:hover { border-color: var(--line-accent); transform: translateY(-4px); }
+
+.cert__badge {
+  width: 7.5rem;
+  height: 7.5rem;
+  object-fit: contain;
+  margin-bottom: var(--sp-3);
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+  transition: transform var(--dur-slow) var(--ease-spring);
+}
+.cert:hover .cert__badge { transform: scale(1.06) rotate(-2deg); }
+
+.cert__name { font-size: var(--text-md); }
+.cert__issuer { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--fg-faint); }

@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Motto band. Deliberately placed straight after the stack wall: it is the
+   reply to the section above it — the logos are not the point.
+   ========================================================================== */
+
+.quote {
+  position: relative;
+  max-width: 46rem;
+  margin: var(--sp-12) auto 0;
+  padding: var(--sp-12) 0 var(--sp-4);
+  text-align: center;
+  /* Hairline above sets the motto apart from the logo wall it answers. */
+  border-top: 1px solid var(--line-subtle);
+}
+
+/* Oversized quotation mark as a watermark behind the text. */
+.quote::before {
+  content: "\201C";
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 9rem;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.quote__text {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-snug);
+  color: var(--fg-primary);
+  text-wrap: balance;
+}
+.quote__text em { font-style: normal; color: var(--accent); }
+
+.quote__original {
+  margin-top: var(--sp-5);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-faint);
+  font-style: italic;
+}
+
+.quote__by {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-5);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.quote__by::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: var(--line-strong);
+}

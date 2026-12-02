@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Buttons — one base, three intents. Hover state is a light sweep, not a
+   colour swap, so the accent stays readable throughout the transition.
+   ========================================================================== */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--r-md);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+.btn:active { transform: translateY(1px) scale(0.985); }
+
+.btn svg { width: 1.05em; height: 1.05em; flex-shrink: 0; }
+
+/* Shared sweep highlight. */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.btn:hover::after { transform: translateX(120%); }
+
+/* --- Primary: solid accent ---------------------------------------------- */
+.btn--primary {
+  background: var(--accent);
+  color: var(--fg-inverse);
+  border: 1px solid transparent;
+  box-shadow: 0 6px 20px -8px var(--accent-glow);
+}
+.btn--primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 10px 30px -8px var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+/* --- Secondary: hairline ghost ------------------------------------------ */
+.btn--ghost {
+  background: var(--bg-inset);
+  color: var(--fg-primary);
+  border: 1px solid var(--line-default);
+  backdrop-filter: blur(8px);
+}
+.btn--ghost:hover {
+  border-color: var(--line-accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* --- Tertiary: text with a growing underline ---------------------------- */
+.btn--link {
+  padding: 0.25rem 0;
+  color: var(--fg-secondary);
+  border-radius: 0;
+}
+.btn--link::after { display: none; }
+.btn--link::before {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.btn--link:hover { color: var(--accent); }
+.btn--link:hover::before { transform: scaleX(1); transform-origin: left; }
+
+.btn--sm { padding: 0.45rem 0.85rem; font-size: var(--text-xs); }
+.btn--lg { padding: 0.9rem 1.6rem; font-size: var(--text-md); }
+
+/* --- Icon-only ----------------------------------------------------------- */
+.btn-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-default);
+  background: var(--bg-inset);
+  color: var(--fg-secondary);
+  transition:
+    color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.btn-icon svg { width: 1.05rem; height: 1.05rem; }
+.btn-icon:hover {
+  color: var(--accent);
+  border-color: var(--line-accent);
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+}

@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Stat tiles — the "SLO board". Numbers count up on first view
+   (js/modules/counter.js) and carry a mono label + delta caption.
+   ========================================================================== */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--sp-4);
+}
+
+.stat {
+  position: relative;
+  padding: var(--sp-6);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+  overflow: hidden;
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.stat:hover { border-color: var(--line-accent); transform: translateY(-3px); }
+
+/* Left accent rail that fills in on hover. */
+.stat::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.stat:hover::before { transform: scaleY(1); transform-origin: top; }
+
+.stat__value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-primary);
+  font-variant-numeric: tabular-nums;
+}
+.stat__unit { font-size: 0.5em; color: var(--accent); font-weight: 600; }
+
+.stat__label {
+  margin-top: var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.stat__note { margin-top: var(--sp-1); font-size: var(--text-xs); color: var(--fg-faint); }
+
+/* Compact inline variant used in the hero. */
+.stat-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8);
+}
+.stat-inline__item { display: flex; flex-direction: column; gap: 0.15rem; }
+.stat-inline__value {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--fg-primary);
+  font-variant-numeric: tabular-nums;
+}
+.stat-inline__value span { color: var(--accent); }
+.stat-inline__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}

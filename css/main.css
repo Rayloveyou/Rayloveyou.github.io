@@ -1,0 +1,36 @@
+/* ==========================================================================
+   main.css — the only stylesheet linked from index.html.
+   Cascade order is deliberate: tokens define the vocabulary, base sets the
+   ground rules, components are reusable, sections compose them.
+   ========================================================================== */
+
+@import url("base/tokens.css");
+@import url("base/reset.css");
+@import url("base/typography.css");
+@import url("base/layout.css");
+
+@import url("components/button.css");
+@import url("components/chip.css");
+@import url("components/card.css");
+@import url("components/stat.css");
+@import url("components/nav.css");
+@import url("components/marquee.css");
+@import url("components/mark-row.css");
+@import url("components/architecture.css");
+@import url("components/modal.css");
+@import url("components/footer.css");
+
+@import url("sections/hero.css");
+@import url("sections/stack.css");
+@import url("sections/quote.css");
+@import url("sections/experience.css");
+@import url("sections/projects.css");
+@import url("sections/contact.css");
+
+/* Print: strip chrome, keep content readable on paper / PDF export. */
+@media print {
+  .nav, .bg-field, .to-top, .marquee, .hero__cue, .toast { display: none !important; }
+  body { background: #fff; color: #000; }
+  .card, .stat, .term { border: 1px solid #ccc; box-shadow: none; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
