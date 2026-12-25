@@ -184,3 +184,34 @@
 @media (prefers-reduced-motion: reduce) {
   .arch--flow .arch__rail span { animation: none; opacity: 0.5; transform: none; width: 100%; }
 }
+
+/* --- AWS architecture diagram (generated, modal only) ---------------------
+   Rendered on a fixed white card regardless of theme: the diagrams use the
+   official AWS colour system, which assumes a white canvas and reads poorly
+   dropped straight onto a dark surface. */
+.modal__diagram {
+  padding: var(--sp-4);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-subtle);
+  background: #fff;
+  overflow-x: auto;
+}
+.modal__diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 48rem;
+}
+.modal__diagram-source {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+.modal__diagram-source:hover,
+.modal__diagram-source:focus-visible { color: var(--accent); }

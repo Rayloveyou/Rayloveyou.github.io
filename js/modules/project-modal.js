@@ -8,7 +8,6 @@
  */
 
 import { projects } from "../data/projects-data.js";
-import { renderArchitecture } from "./render-architecture.js";
 import { techIcon, techLabel, techVars } from "./tech-icons.js";
 import { icon } from "./icons.js";
 import { $, $$, escapeHtml } from "./dom-utils.js";
@@ -41,7 +40,10 @@ export const projectDetail = (p) => `
   <div class="modal__body">
     <section class="modal__section modal__design">
       <h3 class="modal__label">System design</h3>
-      ${renderArchitecture(p.diagram, p.title, { layout: "flow" })}
+      <figure class="modal__diagram">
+        <img src="assets/diagrams/${p.id}.png" alt="${escapeHtml(p.title)} — AWS architecture diagram" loading="lazy">
+      </figure>
+      <a class="modal__diagram-source" href="assets/diagrams/${p.id}.drawio" download>Download editable diagram (.drawio)</a>
     </section>
 
     ${p.metrics ? `
