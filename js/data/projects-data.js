@@ -18,10 +18,171 @@ export const projectFilters = [
   { id: "platform",      label: "Platform" },
   { id: "gitops",        label: "GitOps" },
   { id: "observability", label: "Observability" },
+  { id: "data",          label: "Data & Streaming" },
   { id: "cloud",         label: "Cloud & Cost" },
 ];
 
 export const projects = [
+  {
+    id: "dms-to-debezium",
+    kind: "Migration & Cost",
+    org: "iGaming & Fintech Platform",
+    title: "DMS to Debezium CDC Migration",
+    desc: "Moving production change data capture from AWS DMS to Debezium on MSK Connect, one group at a time, with near-zero downtime.",
+    summary:
+      "Always-on DMS replication instances were the largest cost in the change data capture pipeline, and they billed the same whether a market was busy or idle. Debezium on MSK Connect does the same job on much smaller capacity. The risk is in the switch: the warehouse has to stay complete while two pipelines run side by side.",
+    did: [
+      "Took the migration through staging first, then a canary, then production batches",
+      "Ran both pipelines in parallel and confirmed the data matched before retiring DMS",
+      "Took staging fully off DMS",
+      "Benchmarked the initial bulk load and raised connector capacity where the numbers called for it",
+      "Wrote the operations runbook for the new pipeline",
+    ],
+    metrics: [
+      { v: "Lower", l: "CDC run cost" },
+      { v: "~0", l: "Downtime target" },
+      { v: "Canary", l: "Then batches" },
+    ],
+    diagram: {
+      tiers: [
+        { label: "source", nodes: [{ icon: "postgres", label: "Aurora Postgres" }, { label: "WAL" }] },
+        { label: "before", nodes: [{ label: "AWS DMS" }] },
+        { label: "after",  nodes: [{ label: "Debezium" }, { icon: "kafka", label: "MSK Connect" }] },
+        { label: "sink",   nodes: [{ icon: "bigquery", label: "BigQuery" }] },
+      ],
+    },
+    icons: ["postgres", "kafka", "bigquery", "aws", "terraform"],
+    categories: ["data", "cloud"],
+    featured: true,
+  },
+  {
+    id: "multiregion-estate",
+    kind: "Cloud Operations",
+    org: "iGaming & Fintech Platform",
+    title: "Multi-Region Production Estate",
+    desc: "A multi-region production estate, every market stack described by the same Terraform module set.",
+    summary:
+      "Each market the business enters gets its own isolated stack: its own network, database cluster, cache tier, load balancer and CDN. That isolation is good for blast radius and painful for whoever has to keep many of them consistent. The work is keeping one module set able to describe every group, and keeping the gap between what is running and what is written down at zero.",
+    did: [
+      "Brought the groups under one reusable Terraform module set, so a new market needs a folder of values and no fresh design work",
+      "Moved delivery onto a branch, pull request and plan review gate, which took apply off the main branch",
+      "Audited the fleet against live AWS state on a schedule, catching renamed instances and orphaned certificates before they turned into incidents",
+      "Kept the inventory honest across SSH config, monitoring targets and Terraform state, so all three describe the same fleet",
+      "Wrote the build order for a new group as a runbook, which turned a multi-day setup into something another engineer can follow",
+    ],
+    metrics: [
+      { v: "Multi", l: "AWS regions" },
+      { v: "1", l: "Terraform module set" },
+      { v: "Live", l: "State audits" },
+    ],
+    diagram: {
+      tiers: [
+        { label: "iac",     nodes: [{ icon: "terraform", label: "Terraform" }, { icon: "github", label: "PR plan gate" }] },
+        { label: "edge",    nodes: [{ icon: "route53", label: "Route 53" }, { label: "CloudFront" }, { label: "ALB" }] },
+        { label: "compute", nodes: [{ icon: "ec2", label: "EC2 fleet" }, { icon: "nginx", label: "Routing tier" }] },
+        { label: "data",    nodes: [{ icon: "rds", label: "Aurora" }, { icon: "redis", label: "Redis" }, { icon: "s3", label: "S3" }] },
+      ],
+    },
+    icons: ["aws", "terraform", "ec2", "rds", "redis", "route53", "s3", "github"],
+    categories: ["cloud", "platform"],
+    featured: true,
+  },
+  {
+    id: "cdc-bigquery",
+    kind: "Data Platform",
+    org: "iGaming & Fintech Platform",
+    title: "Change Data Capture into BigQuery",
+    desc: "Postgres change streams from every production group landing in the warehouse within minutes, reconciled against the source daily.",
+    summary:
+      "Analytics needed production data without querying production databases. The pipeline reads the Postgres write-ahead log through Debezium, publishes to Kafka on MSK, and lands rows in BigQuery. Building it is the easy half. The hard half is proving no row ever goes missing, because a dead connector, a publication that excludes a partition and an update event dropped in flight all look identical from outside, which is to say they look like nothing at all.",
+    did: [
+      "Ran Debezium source connectors on MSK Connect for every group, landing partitioned tables in BigQuery",
+      "Built a reconciliation tool that counts source rows against warehouse rows per table and per day, so a gap is found by a schedule instead of by an analyst",
+      "Traced and backfilled stale rows caused by update events the pipeline had dropped across the estate",
+      "Routed long-range backfills through DMS and S3 instead of the live script path, which kept the write-ahead log from backing up behind them",
+      "Added alerting for connector tasks that stop without reporting a failure, the mode that costs the most because nothing turns red",
+    ],
+    metrics: [
+      { v: "All", l: "Brands streaming" },
+      { v: "Minutes", l: "Source to warehouse" },
+      { v: "Daily", l: "Gap reconciliation" },
+    ],
+    diagram: {
+      tiers: [
+        { label: "source", nodes: [{ icon: "postgres", label: "Aurora Postgres" }, { label: "WAL" }] },
+        { label: "stream", nodes: [{ label: "Debezium" }, { icon: "kafka", label: "MSK Connect" }] },
+        { label: "sink",   nodes: [{ icon: "bigquery", label: "BigQuery" }, { icon: "s3", label: "S3 backfill" }] },
+        { label: "verify", nodes: [{ icon: "python", label: "Gap recon" }, { icon: "slack", label: "Alerts" }] },
+      ],
+    },
+    icons: ["postgres", "kafka", "bigquery", "s3", "aws", "python", "grafana"],
+    categories: ["data", "observability"],
+    featured: true,
+  },
+  {
+    id: "estate-alerting",
+    kind: "Observability",
+    org: "iGaming & Fintech Platform",
+    title: "Alerting That Pages on Symptoms",
+    desc: "One alert ruleset for the whole estate, severity routed, with a runbook behind every rule that survived the cull.",
+    summary:
+      "The estate had alerts that fired often and told nobody anything useful. Several were saw-tooth graphs from queues that drain themselves, which page at three in the morning and clear before anyone opens a laptop. The work was separating rules that describe something a user would notice from rules that describe normal machine behaviour, then giving each survivor a runbook.",
+    did: [
+      "Generated the ruleset per group instead of hand-editing dozens of YAML files, so a new group inherits the full set on day one",
+      "Split severity into paging and non-paging, and stopped self-healing conditions from paging at all",
+      "Wrote a runbook per rule holding the query, the shape the graph should have and the first three things to check",
+      "Rolled out database health dashboards for every group from a single template",
+      "Replaced queue-depth alerting with queue-drain-failure alerting, which removed the largest source of recurring noise",
+    ],
+    metrics: [
+      { v: "All", l: "Groups covered" },
+      { v: "P0/P1", l: "Severity routing" },
+      { v: "1:1", l: "Rules to runbooks" },
+    ],
+    diagram: {
+      tiers: [
+        { label: "collect", nodes: [{ icon: "prometheus", label: "Prometheus" }, { icon: "cloudwatch", label: "CloudWatch" }] },
+        { label: "store",   nodes: [{ icon: "grafana", label: "Tempo" }, { icon: "loki", label: "Loki" }] },
+        { label: "alert",   nodes: [{ icon: "grafana", label: "Grafana rules" }, { label: "P0 / P1 routing" }] },
+        { label: "respond", nodes: [{ icon: "slack", label: "On-call" }, { label: "Runbooks" }] },
+      ],
+    },
+    icons: ["grafana", "prometheus", "loki", "cloudwatch", "slack", "python"],
+    categories: ["observability"],
+    featured: true,
+  },
+  {
+    id: "brand-delivery",
+    kind: "Delivery Automation",
+    org: "iGaming & Fintech Platform",
+    title: "Brand and Domain Delivery, Automated",
+    desc: "Launching a storefront on an existing group went from a day of console work to a reviewed pull request and a bot run.",
+    summary:
+      "Every new brand needs a bucket, a CDN tenant, a certificate, DNS records and a back-office twin. Three different historical patterns existed for how that was wired, and nothing in the naming convention tells you which one a group uses. So the first job was working that out from the API, because applying the wrong pattern looks perfectly fine in a plan and breaks cache invalidation weeks later.",
+    did: [
+      "Mapped the three CDN patterns in the estate and documented how to identify one from the API instead of from a name",
+      "Wrote a Terraform module per pattern, so a brand becomes a block of values instead of a hand-assembled set of resources",
+      "Automated the deploy end to end: bucket, CDN tenant, certificate, DNS records and storefront configuration",
+      "Found a migration bug where a moved tenant kept invalidating a distribution it no longer belonged to",
+      "Cut the handover to the application team down to three lines: the bucket, the account and the tenant",
+    ],
+    metrics: [
+      { v: "3", l: "CDN patterns mapped" },
+      { v: "1 PR", l: "Per new brand" },
+      { v: "Day→min", l: "Launch effort" },
+    ],
+    diagram: {
+      tiers: [
+        { label: "define", nodes: [{ icon: "terraform", label: "Terraform" }, { label: "brand values" }] },
+        { label: "edge",   nodes: [{ label: "CloudFront" }, { icon: "route53", label: "Route 53" }, { label: "ACM" }] },
+        { label: "host",   nodes: [{ icon: "s3", label: "S3 origin" }, { label: "ALB" }] },
+        { label: "ship",   nodes: [{ icon: "python", label: "Deploy bot" }, { icon: "slack", label: "Handover" }] },
+      ],
+    },
+    icons: ["terraform", "route53", "s3", "aws", "python", "slack"],
+    categories: ["cloud", "platform"],
+    featured: true,
+  },
   {
     id: "onprem-gpu-platform",
     kind: "Platform Engineering",
@@ -60,7 +221,7 @@ export const projects = [
     kind: "GitOps Architecture",
     org: "PREP",
     title: "Multi-Cluster GitOps Delivery",
-    desc: "Two-tier ArgoCD ApplicationSets that removed every hardcoded cluster list — onboarding a cluster became a pull request.",
+    desc: "Two-tier ArgoCD ApplicationSets that removed every hardcoded cluster list, so onboarding a cluster became a pull request.",
     summary:
       "Delivery had grown to five clusters across three clouds, and every new cluster meant hand-editing a list of clusters in several places. Drift was inevitable and onboarding was a day of work. The goal was to make the cluster inventory itself the only thing anyone edits.",
     did: [
@@ -150,7 +311,7 @@ export const projects = [
       ],
     },
     icons: ["aws", "jenkins", "docker", "mongodb", "snowflake", "metabase", "loki", "grafana"],
-    categories: ["cloud", "observability"],
+    categories: ["cloud", "observability", "data"],
     featured: true,
   },
   {

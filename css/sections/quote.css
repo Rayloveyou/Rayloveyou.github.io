@@ -39,14 +39,6 @@
 }
 .quote__text em { font-style: normal; color: var(--accent); }
 
-.quote__original {
-  margin-top: var(--sp-5);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--fg-faint);
-  font-style: italic;
-}
-
 .quote__by {
   display: inline-flex;
   align-items: center;

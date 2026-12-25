@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Nghiem Xuan Dat DevOps CV</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  body { font: 10pt/1.4 Arial, sans-serif; color: #1b1f24; margin: 0; }
+  h1 { font-size: 20pt; color: #17365d; margin: 0; text-align: center; }
+  header p { text-align: center; margin: 2px 0; color: #555; }
+  h2 { font-size: 11.5pt; color: #17365d; text-transform: uppercase; border-bottom: 1px solid #2e5c8a; margin: 12px 0 6px; }
+  h3 { font-size: 10.5pt; margin: 8px 0 2px; }
+  h2, h3 { break-after: avoid; }
+  p { margin: 2px 0; }
+  ul { margin: 3px 0; padding-left: 16px; }
+  li { break-inside: avoid; }
+</style>
+<body>
+<header id="head"></header>
+<main id="cv"></main>
+<script type="module">
+import { profile, certifications } from "../js/data/profile-data.js";
+import { experience } from "../js/data/experience-data.js";
+import { projects } from "../js/data/projects-data.js";
+
+const list = (a) => `<ul>${a.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+const job = (title, sub, bullets, tech) =>
+  `<h3>${title}</h3><p><i>${sub}</i></p>${list(bullets)}${tech ? `<p><b>Stack:</b> ${tech}</p>` : ""}`;
+const site = (name) => experience.find((e) => e.company === name);
+const work = (name) => projects.filter((p) => p.org === name).map((p) => `<b>${p.title}.</b> ${p.desc}`);
+const role = (name) => `${name} | ${site(name).role}`;
+const [nda, prep] = ["iGaming & Fintech Platform", "PREP"];
+
+const skills = {
+  "Cloud": "AWS (EKS, EC2, Aurora, ElastiCache, MSK, DMS, S3, CloudFront, Route 53, Lambda, KMS), GCP (GKE, BigQuery), Alibaba Cloud, Akamai",
+  "Kubernetes": "EKS, RKE2, Docker, Helm, Karpenter, Istio, Knative, Harbor, NVIDIA GPU Operator, HAMI",
+  "IaC and delivery": "Terraform, Atlantis, Ansible, Packer, Vault, ArgoCD, GitHub Actions, GitLab CI, Jenkins",
+  "Observability": "Prometheus, Grafana, Loki, Tempo, Alloy, CloudWatch, ELK",
+  "Data": "Kafka, Debezium, PostgreSQL, Redis, MongoDB, Snowflake, BigQuery",
+  "Code": "Python, Bash, TypeScript",
+};
+
+document.querySelector("#head").innerHTML =
+  `<h1>NGHIÊM XUÂN ĐẠT (Ray)</h1><p>${profile.title}</p>
+   <p>${profile.location} | ${profile.contact.phone} | ${profile.contact.email}</p>
+   <p>linkedin.com/in/datnxdevops | github.com/Rayloveyou</p>`;
+
+document.querySelector("#cv").innerHTML = [
+  `<h2>Summary</h2><p>DevOps and SRE engineer with 5+ years on production infrastructure: Kubernetes on cloud and bare metal, Terraform, GitOps, observability and data streaming. Recent work: moving change data capture from AWS DMS to Debezium, to cut pipeline run cost.</p>`,
+  `<h2>Technical skills</h2>` + Object.entries(skills).map(([k, v]) => `<p><b>${k}:</b> ${v}</p>`).join(""),
+  `<h2>Experience</h2>`,
+  job(role(nda), site(nda).focus, [...site(nda).outcomes, ...work(nda).slice(-1)]),
+  job(role(prep), site(prep).focus, [...site(prep).outcomes, ...work(prep).slice(-1)]),
+  `<h3>Sotatek | DevOps Engineer</h3>`,
+  job("Vauld, blockchain platform", "Team of 15", [
+    "Cut AWS spend from $5,200 to $3,200 a month (38%) through resource sizing and service changes",
+    "Built a Jenkins pipeline that took deploys from 17 to 8 minutes",
+    "Set up user behaviour analytics with Snowflake, Stitch and Metabase",
+    "Centralised logging with Loki and Grafana",
+    "Tightened access to AWS, MongoDB and Snowflake",
+  ], "AWS ECS, Docker, Jenkins, MongoDB, Python, Bash, Grafana, Loki"),
+  job("Onelsoftware, order management platform", "Team of 14", [
+    "Built and ran AWS EKS with Terraform",
+    "Set up GitOps with ArgoCD and Image Updater, fed by GitHub Actions; deploys went from hours to about 15 minutes",
+    "Cut monthly cloud cost by about 30% and refactored Terraform state",
+    "Deployed Prometheus, Grafana and Loki; managed secrets with KMS",
+  ], "EKS, Aurora, S3, Terraform, GitHub Actions, ArgoCD, Helm, Kafka, Redis"),
+  job("Rabiloo | DevOps Engineer", "Enterprise ERP platform, team of 10", [
+    "Led the migration from Docker Swarm to Kubernetes on Akamai LKE",
+    "Ran the platform across AWS and Akamai to lower cost",
+    "Reduced deploy time by 20% with multi-branch GitLab CI pipelines",
+    "Cut manual setup time by about 30% with Bash and Python automation",
+  ], "AWS, LKE, Docker, Helm, GitLab CI, ArgoCD, Prometheus, Grafana, ELK"),
+  `<h2>Certifications</h2>` + list([...certifications.map((c) => c.name), "IELTS 6.0"]),
+  `<h2>Education</h2><p>Phuong Dong University, Bachelor of Information Technology</p>`,
+  `<h2>Languages</h2><p>Vietnamese (native), English (IELTS 6.0)</p>`,
+].join("");
+</script>
+</body>
+</html>

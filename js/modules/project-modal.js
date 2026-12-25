@@ -25,12 +25,13 @@ const markRow = (keys) => `
       title="${escapeHtml(techLabel(k))}">${techIcon(k, { cls: "mark-row__icon" })}</li>`).join("")}
   </ul>`;
 
-const body = (p) => `
+export const projectDetail = (p) => `
   <header class="modal__head">
     <div>
       <span class="proj__kind">${escapeHtml(p.kind)}</span>
       <span class="proj__org">${escapeHtml(p.org)}</span>
       <h2 class="modal__title" id="modal-title">${escapeHtml(p.title)}</h2>
+      <p class="modal__lede">${escapeHtml(p.desc)}</p>
     </div>
     <button class="btn-icon modal__close" type="button" data-modal-close aria-label="Close details">
       ${icon("close")}
@@ -38,28 +39,28 @@ const body = (p) => `
   </header>
 
   <div class="modal__body">
-    <section class="modal__section">
-      <h3 class="modal__label">Summary</h3>
-      <p class="modal__summary">${escapeHtml(p.summary || p.desc)}</p>
+    <section class="modal__section modal__design">
+      <h3 class="modal__label">System design</h3>
+      ${renderArchitecture(p.diagram, p.title, { layout: "flow" })}
     </section>
 
     ${p.metrics ? `
     <section class="modal__section">
-      <h3 class="modal__label">Outcome</h3>
+      <h3 class="modal__label">Impact</h3>
       <div class="proj__metrics modal__metrics">${p.metrics.map(metric).join("")}</div>
     </section>` : ""}
 
     <div class="modal__split">
       <section class="modal__section">
+        <h3 class="modal__label">Context</h3>
+        <p class="modal__summary">${escapeHtml(p.summary || p.desc)}</p>
+      </section>
+
+      <section class="modal__section">
         <h3 class="modal__label">What I did</h3>
         <ul class="modal__list">
           ${(p.did || []).map((d) => `<li>${escapeHtml(d)}</li>`).join("")}
         </ul>
-      </section>
-
-      <section class="modal__section">
-        <h3 class="modal__label">Architecture</h3>
-        ${renderArchitecture(p.diagram, p.title)}
       </section>
     </div>
 
@@ -81,7 +82,7 @@ export function initProjectModal() {
     const project = projects.find((p) => p.id === id);
     if (!project) return;
     opener = trigger;
-    content.innerHTML = body(project);
+    content.innerHTML = projectDetail(project);
     dialog.showModal();
     // Lock the page behind the dialog; <dialog> does not do this itself.
     document.body.style.overflow = "hidden";

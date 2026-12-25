@@ -32,6 +32,16 @@
 }
 .hero__name span { display: block; }
 
+/* Preferred name, so a recruiter knows what to call him before they write. */
+.hero__alias {
+  margin-top: calc(var(--sp-3) * -1);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--fg-muted);
+}
+.hero__alias b { color: var(--accent); font-weight: 600; }
+
 /* Role line: a fixed label plus a JS-rotated term. */
 .hero__role {
   display: flex;

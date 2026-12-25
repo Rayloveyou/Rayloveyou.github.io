@@ -45,6 +45,7 @@ TECH = {
 
     "terraform":    ("terraform",        "Terraform",       "#844FBA"),
     "ansible":      ("ansible",          "Ansible",         "#EE0000"),
+    "packer":       ("packer",           "Packer",          "#02A8EF"),
     "vault":        ("vault",            "HashiCorp Vault", "#FFEC6E", "#9A7B00"),
 
     "argocd":       ("argo",             "ArgoCD",          "#EF7B4D"),
@@ -65,6 +66,10 @@ TECH = {
     "eks":          ("amazoneks",        "AWS EKS",         "#FF9900"),
     "s3":           ("amazons3",         "AWS S3",          "#569A31"),
     "ec2":          ("amazonec2",        "AWS EC2",         "#FF9900"),
+    "rds":          ("amazonrds",        "Aurora / RDS",    "#527FFF"),
+    "elasticache":  ("amazonelasticache","AWS ElastiCache", "#527FFF"),
+    "route53":      ("amazonroute53",    "AWS Route 53",    "#8C4FFF"),
+    "cloudwatch":   ("amazoncloudwatch", "AWS CloudWatch",  "#FF4F8B"),
     "gcp":          ("googlecloud",      "Google Cloud",    "#4285F4"),
     "alibaba":      ("alibabacloud",     "Alibaba Cloud",   "#FF6A00"),
     "akamai":       ("akamai",           "Akamai",          "#0096D6"),
@@ -78,6 +83,8 @@ TECH = {
     "postgres":     ("postgresql",       "PostgreSQL",      "#4169E1"),
     "snowflake":    ("snowflake",        "Snowflake",       "#29B5E8"),
     "metabase":     ("metabase",         "Metabase",        "#509EE3"),
+    "bigquery":     ("googlebigquery",   "BigQuery",        "#669DF6", "#1A73E8"),
+    "slack":        ("slack",            "Slack",           "#4A9F7E", "#2E7D5B"),
 
     "python":       ("python",           "Python",          "#3776AB"),
     "bash":         ("gnubash",          "Bash",            "#4EAA25"),

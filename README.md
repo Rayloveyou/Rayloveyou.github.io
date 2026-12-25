@@ -30,7 +30,7 @@ ES modules require a server — opening `index.html` via `file://` will not work
 ├── js/
 │   ├── main.js                # Entry point — renders content, then wires behaviour
 │   ├── data/                  # ← EDIT CONTENT HERE
-│   │   ├── profile-data.js    # Identity, hiring facts, metrics, CERTIFICATIONS
+│   │   ├── profile-data.js    # Identity, metrics, CERTIFICATIONS
 │   │   ├── skills-data.js     # Stack wall groups, services, ticker
 │   │   ├── experience-data.js # Companies (no dates)
 │   │   └── projects-data.js   # Work + architecture diagrams, repos, filters
@@ -50,7 +50,7 @@ All copy lives in `js/data/*.js`. Nothing content-related needs an HTML edit.
 
 | Change | File |
 |---|---|
-| Contact, availability, hiring facts, metrics, certifications | `js/data/profile-data.js` |
+| Contact, metrics, certifications | `js/data/profile-data.js` |
 | Stack wall, services, ticker | `js/data/skills-data.js` |
 | Companies and their outcome lines | `js/data/experience-data.js` |
 | Work items, architecture diagrams, repos, filters | `js/data/projects-data.js` |

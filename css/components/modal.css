@@ -5,7 +5,7 @@
    ========================================================================== */
 
 .modal {
-  width: min(62rem, calc(100vw - 2rem));
+  width: min(72rem, calc(100vw - 2rem));
   max-height: min(88svh, 56rem);
   padding: 0;
   margin: auto;
@@ -55,6 +55,12 @@
 .modal__head .proj__org { margin-left: var(--sp-3); }
 
 .modal__close { flex-shrink: 0; }
+.modal__lede {
+  margin-top: var(--sp-2);
+  max-width: 68ch;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
 
 .modal__body {
   display: flex;
@@ -88,7 +94,7 @@
   gap: var(--sp-6);
 }
 @media (min-width: 52rem) {
-  .modal__split { grid-template-columns: 1fr 24rem; gap: var(--sp-8); align-items: start; }
+  .modal__split { grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: start; }
 }
 
 .modal__list { display: flex; flex-direction: column; gap: var(--sp-3); }

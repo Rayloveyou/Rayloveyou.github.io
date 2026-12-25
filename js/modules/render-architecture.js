@@ -17,9 +17,11 @@ const node = (n) => `
     <span class="arch__node-label">${escapeHtml(n.label)}</span>
   </span>`;
 
-const tier = (t) => `
+const stage = (i) => `<span class="arch__stage">${String(i + 1).padStart(2, "0")}</span>`;
+
+const tier = (t, i, flow) => `
   <div class="arch__tier">
-    <span class="arch__tier-label">${escapeHtml(t.label)}</span>
+    <span class="arch__tier-label">${flow ? stage(i) : ""}${escapeHtml(t.label)}</span>
     <div class="arch__nodes">${t.nodes.map(node).join("")}</div>
   </div>`;
 
@@ -29,8 +31,9 @@ const rail = () => `<div class="arch__rail" aria-hidden="true"><span></span></di
 /**
  * @param {{tiers: Array}} diagram
  * @param {string} title  used for the accessible summary
+ * @param {{layout?: "stack" | "flow"}} [opts]  "flow" draws tiers left to right
  */
-export function renderArchitecture(diagram, title) {
+export function renderArchitecture(diagram, title, { layout = "stack" } = {}) {
   if (!diagram?.tiers?.length) return "";
 
   // Text equivalent so the diagram is not lost to screen readers.
@@ -38,10 +41,11 @@ export function renderArchitecture(diagram, title) {
     .map((t) => `${t.label}: ${t.nodes.map((n) => n.label).join(", ")}`)
     .join(" → ");
 
-  const body = diagram.tiers.map(tier).join(rail());
+  const flow = layout === "flow";
+  const body = diagram.tiers.map((t, i) => tier(t, i, flow)).join(rail());
 
   return `
-    <figure class="arch" role="img" aria-label="${escapeHtml(title)} architecture — ${escapeHtml(summary)}">
+    <figure class="arch${flow ? " arch--flow" : ""}" role="img" aria-label="${escapeHtml(title)} architecture — ${escapeHtml(summary)}">
       ${body}
     </figure>`;
 }

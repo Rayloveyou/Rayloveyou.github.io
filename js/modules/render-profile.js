@@ -1,11 +1,10 @@
 /**
  * render-profile.js
- * Hero copy, hiring facts, the metric board and certification badges.
+ * Hero copy, the metric board and certification badges.
  * Everything reads from profile-data.js so the page and CV cannot drift.
  */
 
 import { profile, certifications } from "../data/profile-data.js";
-import { icon } from "./icons.js";
 import { $, renderInto, escapeHtml } from "./dom-utils.js";
 
 const heroStat = (s) => `
@@ -19,20 +18,11 @@ const metricTile = (m, i) => `
     <div class="stat__value">
       ${m.prefix ? `<span class="stat__unit">${escapeHtml(m.prefix)}</span>` : ""}
       <span data-count="${m.value}" data-decimals="${m.decimals || 0}">${m.value}</span>
-      <span class="stat__unit">${escapeHtml(m.suffix)}</span>
+      <span class="stat__unit">${escapeHtml(m.suffix || "")}</span>
     </div>
     <div class="stat__label">${escapeHtml(m.label)}</div>
     <div class="stat__note">${escapeHtml(m.note)}</div>
   </article>`;
-
-const fact = (f, i) => `
-  <li class="fact" data-reveal style="--reveal-delay:${i * 50}ms">
-    <span class="fact__icon">${icon(f.icon)}</span>
-    <span>
-      <span class="fact__label">${escapeHtml(f.label)}</span>
-      <span class="fact__value">${escapeHtml(f.value)}</span>
-    </span>
-  </li>`;
 
 /** Official Credly artwork — the badge is the recognisable element, not the text. */
 const certCard = (c, i) => `
@@ -52,13 +42,9 @@ export function renderProfile() {
   const tagline = $("#hero-tagline");
   if (tagline) tagline.textContent = profile.tagline;
 
-  const availability = $("#hero-availability");
-  if (availability) availability.textContent = profile.availability;
-
   renderInto($("#hero-stats"), profile.heroStats, heroStat);
   renderInto($("#hero-badges"), certifications, heroBadge);
   renderInto($("#metrics-grid"), profile.metrics, metricTile);
-  renderInto($("#facts-grid"), profile.hiringFacts, fact);
   renderInto($("#certs-grid"), certifications, certCard);
 
   document.querySelectorAll("[data-cv-link]").forEach((el) =>

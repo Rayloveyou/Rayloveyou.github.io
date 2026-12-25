@@ -15,19 +15,19 @@ export const stackGroups = [
   },
   {
     title: "Infrastructure as Code",
-    icons: ["terraform", "ansible", "vault", "linux", "nginx"],
+    icons: ["terraform", "ansible", "packer", "vault", "linux", "nginx"],
   },
   {
     title: "Observability",
-    icons: ["prometheus", "grafana", "elastic", "kibana", "sentry", "otel"],
+    icons: ["prometheus", "grafana", "loki", "cloudwatch", "elastic", "kibana", "sentry", "otel"],
   },
   {
     title: "Cloud",
-    icons: ["aws", "gcp", "alibaba", "akamai", "eks", "s3", "ec2"],
+    icons: ["aws", "gcp", "alibaba", "akamai", "eks", "ec2", "rds", "elasticache", "s3", "route53"],
   },
   {
     title: "Data & Code",
-    icons: ["kafka", "redis", "mongodb", "postgres", "snowflake", "python", "bash", "typescript", "node"],
+    icons: ["kafka", "bigquery", "redis", "mongodb", "postgres", "snowflake", "python", "bash", "typescript", "node"],
   },
 ];
 
@@ -42,6 +42,8 @@ export const services = [
   { icon: "terraform",  brand: true, title: "Infrastructure as Code", body: "Every environment reproducible from a repository." },
   { icon: "aws",        brand: true, title: "Cloud cost control",     body: "Typically 30–40% off the bill, headroom intact." },
   { icon: "nvidia",     brand: true, title: "GPU & AI infrastructure",body: "vGPU sharing and Ray clusters for ML workloads." },
+  { icon: "kafka",      brand: true, title: "Streaming data",         body: "Change capture from production to the warehouse, reconciled." },
+  { icon: "rds",        brand: true, title: "Databases in production",body: "Aurora Postgres and Redis: sizing, failover, slow queries." },
 ];
 
 /** Ticker contents — rendered as brand marks, duplicated for a seamless loop. */
@@ -49,4 +51,5 @@ export const techTicker = [
   "kubernetes", "argocd", "terraform", "prometheus", "grafana", "helm",
   "aws", "gcp", "docker", "ansible", "istio", "gitlab", "ghactions",
   "vault", "kafka", "redis", "python", "rke2", "jenkins", "nvidia",
+  "rds", "bigquery", "route53", "loki",
 ];

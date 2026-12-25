@@ -9,6 +9,19 @@
 
 export const experience = [
   {
+    company: "iGaming & Fintech Platform",
+    role: "DevOps / Site Reliability Engineer · Remote",
+    focus: "Client under NDA · multi-region AWS estate · streaming data to the warehouse",
+    outcomes: [
+      "Moving CDC from AWS DMS to Debezium: a major cut in pipeline run cost",
+      "Production stacks operated across a multi-region AWS estate",
+      "Postgres change streams landing in BigQuery for every brand, reconciled daily",
+      "All infrastructure in Terraform, applied through Atlantis plan review",
+      "One alert ruleset for the whole estate, severity routed, a runbook behind each rule",
+    ],
+    icons: ["aws", "terraform", "ec2", "rds", "redis", "elasticache", "packer", "kafka", "bigquery", "grafana", "loki", "python"],
+  },
+  {
     company: "PREP",
     role: "DevOps / Platform Engineer",
     focus: "EdTech AI platform · on-premise GPU Kubernetes + multi-cloud GitOps",

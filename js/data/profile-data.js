@@ -1,10 +1,6 @@
 /**
  * profile-data.js
- * Identity, hiring facts and headline metrics.
- *
- * Ordered for the audience that matters: a recruiter staffing a contract wants
- * availability, engagement model, certifications and proven numbers — in that
- * order — before they read a single sentence of prose.
+ * Identity and headline metrics.
  */
 
 export const profile = {
@@ -12,7 +8,6 @@ export const profile = {
   alias: "Ray",
   title: "DevOps / Site Reliability Engineer",
   location: "Hanoi, Vietnam",
-  availability: "Available for contract & full-time",
 
   roles: [
     "DevOps Engineer",
@@ -24,20 +19,10 @@ export const profile = {
   tagline:
     "Kubernetes platforms that stay up, deploy themselves, and page you before your users do.",
 
-  /** The recruiter's first five questions, answered without scrolling. */
-  hiringFacts: [
-    { icon: "check",     label: "Engagement",   value: "Contract · Full-time · Part-time" },
-    { icon: "map-pin",   label: "Based in",     value: "Hanoi, Vietnam · GMT+7" },
-    { icon: "activity",  label: "Work mode",    value: "Remote · Hybrid · On-site" },
-    { icon: "terminal",  label: "Experience",   value: "4+ yrs production infrastructure" },
-    { icon: "mail",      label: "Response",     value: "Within 24 hours" },
-    { icon: "shield",    label: "Languages",    value: "Vietnamese (native) · English (IELTS 6.0)" },
-  ],
-
   /** Hero strip — three numbers, no sentences. */
   heroStats: [
-    { value: "4", suffix: "+", label: "Years production" },
-    { value: "400", suffix: "+", label: "Apps on GitOps" },
+    { value: "5", suffix: "+", label: "Years production" },
+    { value: "438", suffix: "", label: "Apps on GitOps" },
     { value: "99.9", suffix: "%", label: "Availability SLA" },
   ],
 
@@ -46,6 +31,8 @@ export const profile = {
     { value: 99.9, suffix: "%", decimals: 1, label: "API availability", note: "SLA held on critical journeys" },
     { value: 38,   suffix: "%", label: "Cloud spend cut",  note: "$5.2k → $3.2k / month" },
     { value: 53,   suffix: "%", label: "Faster deploys",   note: "17 min → 8 min" },
+    { value: 12,   suffix: "", label: "Node HA cluster", note: "RKE2 on bare metal" },
+    { value: 438,  suffix: "", label: "Apps on GitOps",  note: "5 clusters, 3 clouds" },
     { value: 200,  prefix: "<", suffix: "ms", label: "p95 latency", note: "AI processing SLO" },
   ],
 

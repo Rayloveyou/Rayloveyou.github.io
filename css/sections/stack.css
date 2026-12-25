@@ -132,39 +132,3 @@
 
 .service__title { font-size: var(--text-md); }
 .service__body  { font-size: var(--text-sm); color: var(--fg-muted); line-height: var(--leading-snug); }
-
-/* --- Hiring facts: the recruiter's first five questions ------------------- */
-.facts {
-  display: grid;
-  gap: var(--sp-3);
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-}
-
-.fact {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  padding: var(--sp-4);
-  border-radius: var(--r-md);
-  border: 1px solid var(--line-subtle);
-  background: var(--bg-surface);
-}
-.fact__icon {
-  display: grid;
-  place-items: center;
-  width: 2.1rem; height: 2.1rem;
-  flex-shrink: 0;
-  border-radius: var(--r-sm);
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-.fact__icon svg { width: 1rem; height: 1rem; }
-.fact__label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--fg-faint);
-}
-.fact__value { display: block; font-size: var(--text-sm); color: var(--fg-primary); }
