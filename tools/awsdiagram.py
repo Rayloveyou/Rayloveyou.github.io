@@ -99,16 +99,20 @@ TITLE_STYLE = "text;html=1;fontSize=15;fontStyle=1;align=left;verticalAlign=top;
 NOTE_STYLE = "text;html=1;fontSize=11;fontStyle=2;align=left;verticalAlign=top;fontColor=#5B6472;"
 
 
-def icon_style(category):
-    color = CATEGORY_COLORS[category]
+def icon_style(category, color=None, opacity=None):
+    color = color or CATEGORY_COLORS[category]
+    op = f"opacity={opacity};" if opacity is not None else ""
     return (
         "sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],"
         "[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],"
         "[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;"
         f"fillColor={color};strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;"
-        "verticalAlign=top;align=center;html=1;whiteSpace=wrap;fontSize=11;fontStyle=0;aspect=fixed;"
+        f"verticalAlign=top;align=center;html=1;whiteSpace=wrap;fontSize=11;fontStyle=0;aspect=fixed;{op}"
         f"shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.{{res_icon}};"
     )
+
+
+LEGACY_COLOR = "#9AA3AF"  # muted grey — an AWS icon shown as deprecated/replaced
 
 
 EXT_NODE_STYLE = (
@@ -193,6 +197,13 @@ class Diagram:
     # ---- nodes --------------------------------------------------------
     def icon(self, label, category, res_icon, x, y, w=ICON, h=ICON):
         style = icon_style(category).replace("{res_icon}", res_icon)
+        cid = self._nid()
+        self._geom_cell(cid, label, style, x, y, w, h)
+        return Node(cid, x, y, w, h)
+
+    def legacy_icon(self, label, res_icon, x, y, w=ICON, h=ICON):
+        """A real AWS icon rendered muted/grey — this service existed, now replaced."""
+        style = icon_style(None, color=LEGACY_COLOR, opacity=70).replace("{res_icon}", res_icon)
         cid = self._nid()
         self._geom_cell(cid, label, style, x, y, w, h)
         return Node(cid, x, y, w, h)

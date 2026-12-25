@@ -74,15 +74,15 @@ def dms_to_debezium():
 
     caption(d, zx, "source", 0)
     a_xy = (zx + ICON_DX, mid_y - ICON / 2)
-    w_xy = (zx, a_xy[1] + ICON + 26)
+    w_xy = (zx, a_xy[1] + ICON + 38)
 
     col1 = zx + COL_W
     caption(d, col1, "replace", 1)
-    dms_xy = (col1, row_before_y)
+    dms_xy = (col1 + ICON_DX, row_before_y)
     m_xy = (col1 + ICON_DX, row_after_y)
     de_xy = (col1 + ICON + 50, row_after_y + (ICON - EXT_H) / 2)
 
-    aws_rect = bbox([r(a_xy, IR), r(w_xy, ER), r(dms_xy, ER), r(m_xy, IR), r(de_xy, ER)],
+    aws_rect = bbox([r(a_xy, IR), r(w_xy, ER), r(dms_xy, IR), r(m_xy, IR), r(de_xy, ER)],
                      pad=50, top_pad=76)
     vpc_rect = bbox([r(a_xy, IR), r(w_xy, ER)], pad=20, top_pad=42)
     d.group("AWS Cloud", *aws_rect, kind="aws_cloud")
@@ -91,10 +91,10 @@ def dms_to_debezium():
     row_tag(d, dms_xy[0], dms_xy[1], "BEFORE — replaced")
     row_tag(d, m_xy[0], m_xy[1], "AFTER — current")
 
-    aurora = d.icon("Aurora Postgres", "database", "aurora_postgresql_instance", *a_xy)
+    aurora = d.icon("Aurora Postgres", "database", "aurora", *a_xy)
     wal = d.ext("WAL stream", *w_xy)
-    dms = d.legacy("AWS DMS", *dms_xy)
-    msk = d.icon("MSK Connect", "analytics", "msk", *m_xy)
+    dms = d.legacy_icon("AWS DMS", "database_migration_service", *dms_xy)
+    msk = d.icon("MSK Connect", "analytics", "managed_streaming_for_kafka", *m_xy)
     debezium = d.ext("Debezium connector", *de_xy)
 
     x = aws_rect[0] + aws_rect[2] + ZONE_GAP
@@ -108,7 +108,7 @@ def dms_to_debezium():
     d.edge(dms, bq, "legacy", dashed=True)
     d.edge(aurora, msk, "data")
     d.edge(wal, debezium, "data")
-    d.edge(msk, bq, "data")
+    d.edge(msk, bq, "data", exit_side="bottom", entry_side="bottom")
     d.edge(debezium, bq, "data")
 
     bottom = max(aws_rect[1] + aws_rect[3], gc_rect[1] + gc_rect[3])
@@ -184,9 +184,9 @@ def cdc_bigquery():
     d.group("AWS Cloud", *aws_rect, kind="aws_cloud")
     d.group("VPC", *vpc_rect, kind="vpc")
 
-    aurora = d.icon("Aurora Postgres", "database", "aurora_postgresql_instance", *a_xy)
+    aurora = d.icon("Aurora Postgres", "database", "aurora", *a_xy)
     wal = d.ext("WAL stream", *w_xy)
-    msk = d.icon("MSK Connect", "analytics", "msk", *m_xy)
+    msk = d.icon("MSK Connect", "analytics", "managed_streaming_for_kafka", *m_xy)
     debezium = d.ext("Debezium", *de_xy)
 
     x = aws_rect[0] + aws_rect[2] + ZONE_GAP
